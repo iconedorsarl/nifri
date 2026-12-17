@@ -1,21 +1,38 @@
 import AppKit
 import SwiftUI
 
-/// The Drop: a circle (r 9, centre 16,16 in a 28 pt box) with a tangent point
-/// at (3, 3), which is the hotspot.
-public struct DropShape: Shape {
+/// The Nifri mark: a rounded tile whose sharp top-left corner, at (3, 3) in
+/// a 28 pt box, is the pointer tip and the hotspot. The tile spans 3...27,
+/// so its centre is (15, 15); the other three corners have radius 8.3.
+public struct MarkShape: Shape {
     public init() {}
     public func path(in rect: CGRect) -> Path {
         let k = rect.width / 28
         func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: rect.minX + x * k, y: rect.minY + y * k) }
+        let r: CGFloat = 8.3
         var path = Path()
         path.move(to: p(3, 3))
-        path.addLine(to: p(18.43, 7.34))
-        let c = p(16, 16)
-        let a0 = atan2(7.34 - 16, 18.43 - 16)
-        let a1 = atan2(18.43 - 16, 7.34 - 16)
-        path.addArc(center: c, radius: 9 * k, startAngle: .radians(a0), endAngle: .radians(a1), clockwise: false)
+        path.addLine(to: p(27 - r, 3))
+        path.addArc(center: p(27 - r, 3 + r), radius: r * k, startAngle: .degrees(-90), endAngle: .degrees(0), clockwise: false)
+        path.addLine(to: p(27, 27 - r))
+        path.addArc(center: p(27 - r, 27 - r), radius: r * k, startAngle: .degrees(0), endAngle: .degrees(90), clockwise: false)
+        path.addLine(to: p(3 + r, 27))
+        path.addArc(center: p(3 + r, 27 - r), radius: r * k, startAngle: .degrees(90), endAngle: .degrees(180), clockwise: false)
         path.closeSubpath()
+        return path
+    }
+}
+
+/// The three voice bars inside the mark (same 28 pt box as `MarkShape`).
+public struct MarkBars: Shape {
+    public init() {}
+    public func path(in rect: CGRect) -> Path {
+        let k = rect.width / 28
+        var path = Path()
+        for (x, h) in [(13.04, 7.38), (16.5, 12.0), (19.96, 8.77)] as [(CGFloat, CGFloat)] {
+            let bar = CGRect(x: rect.minX + (x - 1.385) * k, y: rect.minY + (16.4 - h / 2) * k, width: 2.77 * k, height: h * k)
+            path.addRoundedRect(in: bar, cornerSize: CGSize(width: 1.385 * k, height: 1.385 * k))
+        }
         return path
     }
 }
@@ -36,11 +53,11 @@ struct BuddyGlyph: View {
             case .done:
                 Image(systemName: "checkmark").font(.system(size: 7.5, weight: .heavy))
             default:
-                EmptyView()
+                MarkBars().frame(width: 28, height: 28).position(x: 14, y: 14)
             }
         }
         .foregroundStyle(.white)
-        .position(x: 16, y: 16)
+        .position(x: 15, y: 15)
         .transition(.scale.combined(with: .opacity))
     }
 }
@@ -79,13 +96,13 @@ public struct BuddyView: View {
                     .frame(width: 22, height: 22)
                     .scaleEffect(reduce ? 1.3 : 1 + lv * 0.9)
                     .opacity(reduce ? 0.2 + lv * 0.5 : 0.55)
-                    .position(x: 16, y: 16)
+                    .position(x: 15, y: 15)
                 if !reduce {
                     Circle().stroke(Theme.Palette.canopy, lineWidth: 1.2)
                         .frame(width: 22, height: 22)
                         .scaleEffect(1.3 + lv * 1.3)
                         .opacity(0.22)
-                        .position(x: 16, y: 16)
+                        .position(x: 15, y: 15)
                 }
             }
             if let b = burst, b < 0.6 {
@@ -93,26 +110,24 @@ public struct BuddyView: View {
                     .frame(width: 22, height: 22)
                     .scaleEffect(0.6 + 1.6 * (b / 0.6))
                     .opacity(0.5 * (1 - b / 0.6))
-                    .position(x: 16, y: 16)
+                    .position(x: 15, y: 15)
             }
             // Two stacked fills so state colour crossfades instead of interpolating gradients.
-            DropShape().fill(Theme.Gradient.body(for: .idle)).opacity(state.usesCanopy ? 1 : 0)
-            DropShape().fill(Theme.Gradient.body(for: state)).opacity(state.usesCanopy ? 0 : 1)
+            MarkShape().fill(Theme.Gradient.body(for: .idle)).opacity(state.usesCanopy ? 1 : 0)
+            MarkShape().fill(Theme.Gradient.body(for: state)).opacity(state.usesCanopy ? 0 : 1)
             if state == .thinking {
-                ShimmerBand(time: time).frame(width: 28, height: 28).clipped().mask(DropShape())
+                ShimmerBand(time: time).frame(width: 28, height: 28).clipped().mask(MarkShape())
             }
-            Ellipse().fill(.white.opacity(0.35)).frame(width: 9, height: 6)
-                .rotationEffect(.degrees(-45)).position(x: 12.5, y: 12.5)
             if Theme.Accessibility.increaseContrast {
-                DropShape().stroke(Theme.Palette.ink.opacity(0.6), lineWidth: 2.6)
+                MarkShape().stroke(Theme.Palette.ink.opacity(0.6), lineWidth: 2.6)
             }
-            DropShape().stroke(.white.opacity(0.95), lineWidth: 1.6)
+            MarkShape().stroke(.white.opacity(0.95), lineWidth: 1.6)
             BuddyGlyph(state: state)
         }
         .frame(width: 28, height: 28)
         .compositingGroup()
         .shadow(color: glow.0, radius: glow.1, y: glow.2)
-        .scaleEffect(1 + 0.035 * breath, anchor: UnitPoint(x: 16 / 28, y: 16 / 28))
+        .scaleEffect(1 + 0.035 * breath, anchor: UnitPoint(x: 15 / 28, y: 15 / 28))
         .offset(y: -1.5 * breath)
         .animation(.easeInOut(duration: Theme.Duration.fast), value: state)
         .accessibilityHidden(true)

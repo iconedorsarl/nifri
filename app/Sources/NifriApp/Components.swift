@@ -5,12 +5,12 @@ import SwiftUI
 typealias P = Theme.Palette
 typealias T = Theme.Typography
 
-/// The Drop as a brand mark.
-struct DropMark: View {
+/// The Nifri mark: the tile with its three voice bars.
+struct BrandMark: View {
     var size: CGFloat = 16
     var body: some View {
-        DropShape().fill(Theme.Gradient.body(for: .idle))
-            .overlay(DropShape().stroke(.white.opacity(0.9), lineWidth: 1))
+        MarkShape().fill(Theme.Gradient.body(for: .idle))
+            .overlay(MarkBars().fill(.white))
             .frame(width: size, height: size)
             .accessibilityHidden(true)
     }

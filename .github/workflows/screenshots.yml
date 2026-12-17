@@ -1,0 +1,43 @@
+# Real screenshots of the Nifri app for the README and the website.
+# Builds the macOS app, runs app/scripts/ui-shots.sh (every window and the
+# companion states, rendered with sample data, no brain, no input injected)
+# and records the scripted overlay demo. Run it by hand from the Actions tab;
+# the pictures come back as the "nifri-ui" artifact.
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    name: shots
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the app and the client
+        run: swift build --package-path app
+      - name: Window and companion screenshots
+        run: app/scripts/ui-shots.sh all
+      - name: Record the overlay demo
+        run: |
+          cd app
+          frame="$(mktemp -t nifriframe)"
+          for theme in light dark; do
+            .build/debug/nifri-client overlay-demo --state all --theme "$theme" --seconds 14 --frame-file "$frame" >/dev/null 2>&1 &
+            pid=$!
+            sleep 1
+            screencapture -x -v -V 12 -R "$(cat "$frame")" "../.scratch/ui/demo-$theme.mov" || true
+            wait "$pid" 2>/dev/null || true
+          done
+          ls -la ../.scratch/ui
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: nifri-ui
+          path: .scratch/ui/
+          if-no-files-found: error

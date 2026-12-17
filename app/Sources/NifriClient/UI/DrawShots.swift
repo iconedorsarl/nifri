@@ -96,8 +96,8 @@ public enum DrawShots {
             tip = c
         }
         let view = ZStack(alignment: .topLeading) {
-            LinearGradient(colors: s.dark ? [Color(white: 0.16), Theme.Palette.stratos] : [Color(red: 0.80, green: 0.86, blue: 0.95),
-                                                                                         Color(red: 0.97, green: 0.84, blue: 0.75)],
+            LinearGradient(colors: s.dark ? [Color(white: 0.16), Theme.Palette.stratos] : [Color(red: 0.81, green: 0.83, blue: 0.95),
+                                                                                         Color(red: 0.90, green: 0.88, blue: 0.96)],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
             FixtureWindow(image: fixture, scale: scale, dark: s.dark)
                 .offset(x: windowOrigin.x, y: windowOrigin.y)
