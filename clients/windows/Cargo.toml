@@ -37,10 +37,10 @@ serde_json.workspace = true
 # Direct2D's point type (`D2D_POINT_2F` is `windows_numerics::Vector2` in
 # windows 0.62). Already in the lock through `windows`; adds no crate.
 [target.'cfg(windows)'.dependencies.windows-numerics]
-version = "=0.3.1"
+version = "=0.101.0"
 
 [target.'cfg(windows)'.dependencies.windows]
-version = "=0.62.2"
+version = "=0.101.0"
 features = [
     "Foundation",
     "Graphics",
