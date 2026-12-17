@@ -7,13 +7,14 @@
   installs the MSI silently and checks:
   - Apps and features lists Nifri (an uninstall entry named Nifri, with
     its version and the uninstall command);
-  - the Start menu entry "Nifri" points at nifri.cmd in the install folder;
+  - the Start menu entry "Nifri" points at bin\nifri-app.exe (the app) and
+    "Nifri (terminal)" at nifri.cmd, both in the install folder;
   - the installed files are there, and the installed brain imports, with the
     parts of pywin32 that mcp uses;
   - bin\ is on the machine PATH, and nifri-brain.cmd and nifri-windows.exe
     found by name there are the installed ones;
-  - removing it takes away the entry, the Start menu entry, the folder and the
-    PATH entry.
+  - removing it takes away the entry, the Start menu entries, the folder and
+    the PATH entry.
   Both msiexec logs are written next to the MSI.
 
 .EXAMPLE
@@ -36,6 +37,7 @@ if (-not $Version) {
 $Logs = Split-Path -Parent $Msi
 $InstallDir = Join-Path $env:ProgramFiles "Nifri"
 $Shortcut = Join-Path $env:ProgramData "Microsoft\Windows\Start Menu\Programs\Nifri.lnk"
+$TerminalShortcut = Join-Path $env:ProgramData "Microsoft\Windows\Start Menu\Programs\Nifri (terminal).lnk"
 $UninstallKeys = @(
   "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*",
   "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*"
@@ -65,7 +67,7 @@ if ($Entry.Publisher -ne "Nifri") { throw "Apps and features: publisher '$($Entr
 if (-not ($Entry.UninstallString -match "MsiExec\.exe")) { throw "Apps and features: no uninstall command ($($Entry.UninstallString))" }
 Write-Host "Apps and features: $($Entry.DisplayName) $($Entry.DisplayVersion)"
 
-foreach ($f in @("nifri.cmd", "nifri-brain.cmd", "bin\nifri-brain.cmd", "bin\nifri-windows.exe", "brain\python\python.exe", "LICENSE.txt")) {
+foreach ($f in @("nifri.cmd", "nifri-brain.cmd", "bin\nifri-brain.cmd", "bin\nifri-windows.exe", "bin\nifri-app.exe", "brain\python\python.exe", "LICENSE.txt")) {
   if (-not (Test-Path -LiteralPath (Join-Path $InstallDir $f))) { throw "missing after install: $f" }
 }
 
@@ -105,11 +107,18 @@ try {
 $Launcher = [IO.File]::ReadAllText((Join-Path $InstallDir "nifri.cmd"))
 if ($Launcher -match "[^\r]`n") { throw "nifri.cmd was installed with LF-only line ends" }
 
-if (-not (Test-Path -LiteralPath $Shortcut)) { throw "no Start menu entry at $Shortcut" }
-$Link = (New-Object -ComObject WScript.Shell).CreateShortcut($Shortcut)
-$Want = Join-Path $InstallDir "nifri.cmd"
-if ($Link.TargetPath -ne $Want) { throw "the Start menu entry points at '$($Link.TargetPath)', expected '$Want'" }
-Write-Host "Start menu: Nifri -> $($Link.TargetPath)"
+# "Nifri" opens the app, which must sit in bin\ next to nifri-windows.exe to
+# find the bundled brain; "Nifri (terminal)" keeps the console launcher.
+$Shell = New-Object -ComObject WScript.Shell
+foreach ($Pair in @(@($Shortcut, (Join-Path $InstallDir "bin\nifri-app.exe")),
+    @($TerminalShortcut, (Join-Path $InstallDir "nifri.cmd")))) {
+  $Lnk, $Want = $Pair
+  if (-not (Test-Path -LiteralPath $Lnk)) { throw "no Start menu entry at $Lnk" }
+  $Link = $Shell.CreateShortcut($Lnk)
+  if ($Link.TargetPath -ne $Want) { throw "the Start menu entry $Lnk points at '$($Link.TargetPath)', expected '$Want'" }
+  if ($Link.WorkingDirectory.TrimEnd("\") -ne $InstallDir) { throw "the Start menu entry $Lnk starts in '$($Link.WorkingDirectory)', expected '$InstallDir'" }
+  Write-Host "Start menu: $([IO.Path]::GetFileNameWithoutExtension($Lnk)) -> $($Link.TargetPath)"
+}
 
 $Python = Join-Path $InstallDir "brain\python\python.exe"
 & $Python -I -B -c "import nifri.cli, pywintypes, win32api, win32con, win32job, mcp.os.win32.utilities; print('installed brain imports')"
@@ -118,7 +127,9 @@ if ($LASTEXITCODE -ne 0) { throw "the installed brain does not import" }
 Write-Host "uninstall"
 Invoke-Msiexec @("/x", "`"$Msi`"", "/qn", "/norestart", "/l*v", "`"$(Join-Path $Logs 'uninstall.log')`"")
 if (Get-AppsEntry) { throw "Apps and features still lists Nifri after uninstall" }
-if (Test-Path -LiteralPath $Shortcut) { throw "the Start menu entry is still there after uninstall" }
+foreach ($Lnk in @($Shortcut, $TerminalShortcut)) {
+  if (Test-Path -LiteralPath $Lnk) { throw "the Start menu entry $Lnk is still there after uninstall" }
+}
 if (Test-Path -LiteralPath $InstallDir) { throw "$InstallDir is still there after uninstall" }
 if ((Get-MachinePathEntries) -contains $BinDir) { throw "machine PATH still has $BinDir after uninstall" }
 Write-Host "install check: PASS"

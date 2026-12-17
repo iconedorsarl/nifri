@@ -182,6 +182,8 @@ fn full_screen_dry_run_plans_and_posts_nothing() {
     assert_eq!(r[3]["error"], json!("no_frame_mapping"));
     assert!(r[4]["error"].as_str().unwrap().starts_with("bad_command: mode drive"));
     assert_eq!(r[5]["error"], json!("no_target_app"));
+    // The companion's targets: the one click that ran, never the refused ones.
+    assert_eq!(c.points, [("c1".to_string(), 640.5, 360.5)]);
     assert!(h.posted.borrow().is_empty(), "dry-run never posts");
     assert!(h.ax_reads.borrow().is_empty(), "no app is read without a target");
 }
@@ -1037,4 +1039,46 @@ fn off_target_window_hints_stay_gated_to_exact_windows_background_post_failures(
     );
     assert_eq!(r[0]["error"], "no_target_app");
     assert!(c.refusal_hints().next().is_none());
+}
+
+#[test]
+fn an_app_answers_confirmations_but_never_after_a_stop() {
+    let (mut c, mut brain, _h) = session(Mode::DryRun, false);
+    let asked = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+    let log = asked.clone();
+    c.set_confirm_hook(Box::new(move |r: &ConfirmRequest| {
+        log.borrow_mut().push(r.summary.clone());
+        true
+    }));
+    brain.say(
+        "confirm.request",
+        json!({"confirm_id": "k1", "cmd_id": "c1", "summary": "press return (send)", "countdown_s": 60}),
+    );
+    c.pump(T).unwrap();
+    assert_eq!(
+        brain.expect("confirm.reply"),
+        json!({"confirm_id": "k1", "approved": true})
+    );
+    assert_eq!(*asked.borrow(), ["press return (send)"]);
+
+    // Esc twice: denied without asking.
+    for t in [1.0, 1.1] {
+        let _ = c.on_user_event(UserEvent {
+            kind: UserEventKind::KeyDown { escape: true },
+            tag: 0,
+            t,
+        });
+    }
+    assert!(c.stopped());
+    while !brain.idle() {}
+    brain.say(
+        "confirm.request",
+        json!({"confirm_id": "k2", "cmd_id": "c2", "summary": "pay", "countdown_s": 60}),
+    );
+    c.pump(T).unwrap();
+    assert_eq!(
+        brain.expect("confirm.reply"),
+        json!({"confirm_id": "k2", "approved": false})
+    );
+    assert_eq!(asked.borrow().len(), 1);
 }

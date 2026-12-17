@@ -85,6 +85,9 @@ fn another_nifri(error: String) -> String {
 /// Drains the user's input since the last call (the OS monitor).
 pub type UserMonitor = Box<dyn FnMut() -> Vec<UserEvent>>;
 
+/// Answers one confirmation request: true approves.
+pub type ConfirmHook = Box<dyn FnMut(&ConfirmRequest) -> bool>;
+
 const KEEP_FRAMES: usize = 16;
 const KEEP_TABLES: usize = 8;
 
@@ -149,6 +152,13 @@ pub struct Client<T: Transport> {
     pub said: Vec<String>,
     pub labels: Vec<String>,
     pub results: Vec<CommandResult>,
+    /// Where each pointer command aims, in global points: `(cmd_id, x, y)`,
+    /// in every mode (dry-run too), for an app's on-screen companion.
+    pub points: Vec<(String, f64, f64)>,
+    /// Asks the user about a confirmation request (an app's dialog). None:
+    /// `cfg.confirm` answers, as in the headless clients. Never consulted
+    /// after Esc twice: a stopped session denies.
+    confirm_hook: Option<ConfirmHook>,
     /// Local Windows diagnostics, kept separate from the session log and wire results.
     refusals: Vec<InputRefusal>,
 }
@@ -179,6 +189,8 @@ impl<T: Transport> Client<T> {
             said: Vec::new(),
             labels: Vec::new(),
             results: Vec::new(),
+            points: Vec::new(),
+            confirm_hook: None,
             refusals: Vec::new(),
         }
     }
@@ -427,7 +439,11 @@ impl<T: Transport> Client<T> {
                 self.run_queue()?;
             }
             BrainEvent::ConfirmRequest(r) => {
-                let approved = self.cfg.confirm == ConfirmPolicy::Approve && !self.stopped;
+                let approved = !self.stopped
+                    && match self.confirm_hook.as_mut() {
+                        Some(ask) => ask(r),
+                        None => self.cfg.confirm == ConfirmPolicy::Approve,
+                    };
                 self.log.push(format!("confirm {:?}: {}", approved, r.summary));
                 self.send(
                     ev::CONFIRM_REPLY,
@@ -552,6 +568,12 @@ impl<T: Transport> Client<T> {
             .map(|(_, m)| *m)
             .ok_or("no_frame_mapping")?;
         let events = plan::plan(&line, &mapping)?;
+        if let Some((x, y)) = events.iter().find_map(|e| match e {
+            plan::PlannedEvent::MouseMove { x, y } => Some((*x, *y)),
+            _ => None,
+        }) {
+            self.points.push((c.cmd_id.clone(), x, y));
+        }
         if self.cfg.mode == Mode::DryRun {
             let planned: Vec<String> = events.iter().map(ToString::to_string).collect();
             return Ok(json!({ "via": "dry-run", "planned": planned }));
@@ -607,6 +629,11 @@ impl<T: Transport> Client<T> {
 
     /// The OS user-input monitor, polled between brain messages and before
     /// every command.
+    /// Let `ask` answer confirmation requests (the Windows app's dialog).
+    pub fn set_confirm_hook(&mut self, ask: ConfirmHook) {
+        self.confirm_hook = Some(ask);
+    }
+
     pub fn set_user_monitor(&mut self, monitor: UserMonitor) {
         self.monitor = Some(monitor);
     }

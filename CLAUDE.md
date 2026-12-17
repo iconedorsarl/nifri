@@ -16,7 +16,9 @@ docs/             the project's static website (GitHub Pages, install.sh)
 scripts/          install.sh, DMG build, benchmarks, CI helpers (scripts/ci/)
 ```
 
-Repository: https://github.com/iconedorsarl/nifri. Website: `docs/` on GitHub Pages (https://iconedorsarl.github.io/nifri/, French page in `docs/fr/`). Releases: pushing a `v<pyproject version>` tag runs `.github/workflows/release.yml`, which builds the DMG, MSI and AppImage on CI and creates a draft release.
+Repository: https://github.com/iconedorsarl/nifri. Website: `docs/` on GitHub Pages (https://iconedorsarl.github.io/nifri/, French page in `docs/fr/`). Nifri ships for **Windows only** for now: pushing a `v<pyproject version>` tag runs `.github/workflows/release.yml`, which builds the MSI on CI and creates a draft release. The macOS and Linux clients stay in the tree and in CI, but are not released.
+
+The Windows app is `clients/windows/src/bin/app.rs` + `src/gui/` (Win32, Direct2D, DirectWrite through the pinned `windows` crate: window, on-screen companion, consent and confirmation prompts) over `src/app_session.rs` (OS-neutral: session events into plain-language steps, tested). `nifri-app --fake` runs it on the fake backends; `--show-in-captures` lets screenshots see Nifri's windows (they are hidden from captures by default). The MSI puts `nifri-app.exe` next to `nifri-windows.exe` in `bin\`; the Start menu entry "Nifri" opens the app.
 
 ## Commands
 

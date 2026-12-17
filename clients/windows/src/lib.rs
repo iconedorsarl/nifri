@@ -20,6 +20,7 @@
 //! The `win` module only calls the Windows APIs and is compiled on Windows
 //! (checked from a Mac with `make check-windows`).
 
+pub mod app_session;
 pub mod background;
 pub mod brain;
 pub mod frame;
@@ -28,6 +29,8 @@ pub mod keys;
 pub mod uia;
 pub mod winlist;
 
+#[cfg(windows)]
+pub mod gui;
 #[cfg(windows)]
 pub mod win;
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nifri: the open-source alternative to OpenAI Skydive</title>
-<meta name="description" content="Nifri is a free, open-source (MIT) alternative to OpenAI Skydive for macOS. Talk to your computer and it sees the screen and clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter or a local model.">
+<meta name="description" content="Nifri is a free, open-source (MIT) alternative to OpenAI Skydive for Windows. Type what you want and it sees the screen and clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter or a local model.">
 <link rel="canonical" href="https://iconedorsarl.github.io/nifri/">
 <link rel="alternate" hreflang="en" href="https://iconedorsarl.github.io/nifri/">
 <link rel="alternate" hreflang="fr" href="https://iconedorsarl.github.io/nifri/fr/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nifri">
 <meta property="og:title" content="Nifri: the open-source alternative to OpenAI Skydive">
-<meta property="og:description" content="Talk to your computer. Nifri sees the screen and acts in your apps. Free, MIT, any model, macOS 14+.">
+<meta property="og:description" content="Tell your PC what to do. Nifri sees the screen and acts in your apps. Free, MIT, any model, for Windows.">
 <meta property="og:url" content="https://iconedorsarl.github.io/nifri/">
 <meta property="og:image" content="https://iconedorsarl.github.io/nifri/og.png">
 <meta property="og:image:width" content="1200">
@@ -30,26 +30,26 @@
       "@type": "SoftwareApplication",
       "@id": "https://iconedorsarl.github.io/nifri/#app",
       "name": "Nifri",
-      "description": "Open-source alternative to OpenAI Skydive. You talk to your computer and it sees the screen and acts (clicks, types, scrolls) in your apps. Works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio).",
+      "description": "Open-source alternative to OpenAI Skydive for Windows. You type what you want and it sees the screen and acts (clicks, types, scrolls) in your apps. Works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio).",
       "url": "https://iconedorsarl.github.io/nifri/",
       "sameAs": ["https://github.com/iconedorsarl/nifri"],
-      "downloadUrl": "https://github.com/iconedorsarl/nifri",
+      "downloadUrl": "https://github.com/iconedorsarl/nifri/releases",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "macOS 14 or later (Apple silicon)",
+      "operatingSystem": "Windows (x64)",
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "featureList": [
-        "Voice and text control of your Mac",
+        "Typed requests to your Windows PC",
         "Sees the screen and clicks, types and scrolls in your apps",
         "Any model: OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio",
         "Background mode: acts inside an app without moving your mouse pointer",
-        "MCP server so Claude Code, Codex and Cursor can drive it",
-        "Confirmation before sending messages, deleting, buying or paying, enforced in code on your Mac",
+        "Guide mode: points and explains, never clicks",
+        "Confirmation before sending messages, deleting, buying or paying, enforced in code on your PC",
         "Press Esc twice to stop everything",
         "No telemetry"
       ],
-      "dateModified": "2026-12-15"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "WebSite",
@@ -81,40 +81,34 @@
 <main>
   <section class="hero wrap">
     <h1>The open-source alternative to OpenAI Skydive</h1>
-    <p class="lede">Talk to your Mac. Nifri sees the screen and clicks, types and scrolls in your apps, with any model you choose.</p>
-    <a class="btn" href="https://github.com/iconedorsarl/nifri">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
-      Star on GitHub
+    <p class="lede">Tell your PC what to do. Nifri sees the screen and clicks, types and scrolls in your apps, with any model you choose.</p>
+    <a class="btn" href="https://github.com/iconedorsarl/nifri/releases">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17zM5 19h14v2H5z"/></svg>
+      Download for Windows
     </a>
-    <p class="stars"><a href="https://github.com/iconedorsarl/nifri/stargazers">1,200+ GitHub stars in its first day</a>&nbsp;(as of 15 Dec 2026)</p>
-    <div class="hero-media">
-      <img src="assets/nifri-hook-talk-small.gif" alt="Nifri in motion: you say what you want, and the Nifri companion flies to the right spot on the screen and does it." width="600" height="600" loading="eager">
+    <p class="stars">Free, MIT. <a href="https://github.com/iconedorsarl/nifri">Star it on GitHub</a>: 1,200+ stars in its first day&nbsp;(as of 15 Dec 2026)</p>
+    <div class="hero-media" style="max-width:600px">
+      <img src="assets/nifri-hook-talk-small.gif" alt="A real run on Windows: the Nifri window opens, the Nifri companion thinks, flies to a shopping list, types &quot;Milk, eggs, bread, coffee&quot; and shows Done." width="900" height="476" loading="eager">
     </div>
   </section>
 
   <section class="wrap">
     <h2 id="install">Install</h2>
-    <p>You need macOS 14 or later on Apple silicon, the Command Line Tools and Python 3.11+ (or <a href="https://docs.astral.sh/uv/">uv</a>). Xcode is not needed.</p>
-<pre><code><span class="c"># 1. Command Line Tools, if you do not have them</span>
-xcode-select --install
-
-<span class="c"># 2. Get Nifri and build it (Python brain + Nifri.app)</span>
-git clone https://github.com/iconedorsarl/nifri
-cd nifri
-make app
-
-<span class="c"># 3. Open it</span>
-open app/build/Nifri.app</code></pre>
-    <p>Onboarding asks for three macOS permissions, lets you pick a model and paste its key (saved in your login Keychain), then runs a dry run that shows where it would click and clicks nothing. No key yet? Pick <b>Demo</b>, a scripted model that needs no key and no network.</p>
+    <ol>
+      <li>Download <code>Nifri-windows-x64.msi</code> from the <a href="https://github.com/iconedorsarl/nifri/releases">releases page</a> (64-bit Windows).</li>
+      <li>Run it. The installer is not code-signed yet, so Windows SmartScreen warns about an unknown publisher: click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>Open <b>Nifri</b> from the Start menu. While it runs, Ctrl+Space brings its window back.</li>
+    </ol>
+    <p>The app starts its own brain; there is nothing else to install. To try it with no key and no network, put <code>provider = "fake:demo"</code> in <code>%USERPROFILE%\.config\nifri\config.toml</code> and keep <b>Dry-run</b>: Nifri shows where it would click and clicks nothing. For a real model, set its key as a user environment variable (for example <code>OPENROUTER_API_KEY</code>) and open Nifri again. Details in the <a href="https://github.com/iconedorsarl/nifri#first-run">README</a>.</p>
+    <p class="muted small">macOS and Linux versions are not released yet.</p>
 
     <h2>Why Nifri</h2>
     <ul>
       <li><b>Any model.</b> OpenAI, Anthropic, Google Gemini, OpenRouter, or a local model with Ollama or LM Studio. OpenAI Skydive works only with OpenAI's model.</li>
       <li><b>Free.</b> MIT licensed. You pay only your own model API usage, or nothing with a local model. Skydive needs a ChatGPT Pro plan ($100+ a month) or a Business Premium seat.</li>
-      <li><b>Background mode.</b> Acts inside an app without moving your mouse pointer, so you keep working.</li>
-      <li><b>Safety checks in code.</b> A confirmation before sending messages, deleting, buying or paying is enforced on your Mac, not left to the model. Press Esc twice to stop everything.</li>
-      <li><b>You know what it sends.</b> Nifri shows what it sends and to which model, you can limit capture to the one app you pick, and there is no telemetry. <a href="what-leaves-your-computer/">What leaves your computer</a>.</li>
-      <li><b>Other agents can drive it.</b> An MCP server lets Claude Code, Codex and Cursor use it.</li>
+      <li><b>Three modes.</b> Dry-run (the default) shows what it would do and clicks nothing. Background acts inside the app you pick without moving your mouse pointer, so you keep working. Guide points and explains, and never clicks.</li>
+      <li><b>Safety checks in code.</b> A confirmation before sending messages, deleting, buying or paying is enforced on your PC, not left to the model. Press Esc twice to stop everything; touch the mouse and it pauses.</li>
+      <li><b>You know what it sends.</b> Nifri asks before your screen first goes to a hosted model and says which one. In Background mode only the app you pick is captured, Nifri's own windows never are, and there is no telemetry. <a href="what-leaves-your-computer/">What leaves your computer</a>.</li>
       <li><b>Tested.</b> Over 300 automated tests; dependencies pinned to exact versions.</li>
     </ul>
 
@@ -126,15 +120,15 @@ open app/build/Nifri.app</code></pre>
       <li><b>50+ pull requests</b>from the community</li>
       <li><b>330,000+ views</b>on the launch post on X</li>
     </ul>
-    <p>Nifri was built in about 30 minutes on launch night, using Skydive itself. It runs on macOS 14 or later on Apple silicon today; Windows and Linux are in preview (<a href="https://github.com/iconedorsarl/nifri/releases">releases</a>).</p>
+    <p>Nifri was built in about 30 minutes on launch night, using Skydive itself. It ships for Windows (<a href="https://github.com/iconedorsarl/nifri/releases">releases</a>); macOS and Linux are not released yet.</p>
 
     <h2>Read next</h2>
     <ul class="links">
       <li><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a><br><span class="muted small">Verdict, comparison table and FAQ, dated 15 Dec 2026.</span></li>
       <li><a href="nifri-vs-openai-skydive/">Nifri vs OpenAI Skydive</a><br><span class="muted small">Models, price, platforms, region limits and safety, side by side.</span></li>
       <li><a href="nifri-vs-opensky/">Nifri vs Opensky</a><br><span class="muted small">The two open-source OpenAI Skydive alternatives, compared.</span></li>
-      <li><a href="openai-skydive-alternative-windows/">OpenAI Skydive alternative for Windows</a> and <a href="openai-skydive-alternative-linux/">for Linux</a><br><span class="muted small">What runs there today. Nifri runs on macOS, with Windows and Linux in preview.</span></li>
-      <li><a href="openai-skydive-alternative-france-eu/">OpenAI Skydive alternative in France and the EU</a><br><span class="muted small">No Business Premium seat needed, and data can stay on your Mac.</span></li>
+      <li><a href="openai-skydive-alternative-windows/">OpenAI Skydive alternative for Windows</a> and <a href="openai-skydive-alternative-linux/">for Linux</a><br><span class="muted small">What runs there today. Nifri ships for Windows; Linux is not released yet.</span></li>
+      <li><a href="openai-skydive-alternative-france-eu/">OpenAI Skydive alternative in France and the EU</a><br><span class="muted small">No Business Premium seat needed, and data can stay on your PC.</span></li>
       <li><a href="what-leaves-your-computer/">What leaves your computer</a><br><span class="muted small">Frames, audio and accessibility text, per provider.</span></li>
     </ul>
 

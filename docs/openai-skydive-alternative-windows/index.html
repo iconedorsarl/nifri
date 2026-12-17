@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenAI Skydive alternative for Windows (Dec 2026)</title>
-<meta name="description" content="Looking for an OpenAI Skydive alternative on Windows? OpenAI Skydive is macOS only, with Windows pending. Opensky has a signed Windows download today. Nifri runs on macOS, and Windows is in preview (MSI, not signed yet). Facts as of 15 Dec 2026.">
+<meta name="description" content="Looking for an OpenAI Skydive alternative on Windows? OpenAI Skydive is macOS only, with Windows pending. Nifri is a free, open-source (MIT) Windows app: an x64 MSI, not signed yet. Opensky also has a signed Windows download. Competitor facts as of 15 Dec 2026.">
 <link rel="canonical" href="https://iconedorsarl.github.io/nifri/openai-skydive-alternative-windows/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nifri">
 <meta property="og:title" content="OpenAI Skydive alternative for Windows (Dec 2026)">
-<meta property="og:description" content="What runs on Windows today, and what does not yet. Facts as of 15 Dec 2026.">
+<meta property="og:description" content="What runs on Windows today: Nifri's Windows app, Opensky, and what OpenAI Skydive does not do yet.">
 <meta property="og:url" content="https://iconedorsarl.github.io/nifri/openai-skydive-alternative-windows/">
 <meta property="og:image" content="https://iconedorsarl.github.io/nifri/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-17">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://iconedorsarl.github.io/nifri/og.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -27,10 +27,10 @@
     {
       "@type": "Article",
       "headline": "OpenAI Skydive alternative for Windows",
-      "description": "OpenAI Skydive is macOS only, with Windows pending. Opensky has a signed Windows download today. Nifri runs on macOS 14 or later, with a Windows preview from v0.2.0.",
+      "description": "OpenAI Skydive is macOS only, with Windows pending. Nifri is a free, open-source (MIT) Windows app, an x64 MSI not signed yet. Opensky also has a signed Windows download today.",
       "url": "https://iconedorsarl.github.io/nifri/openai-skydive-alternative-windows/",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-17",
       "image": "https://iconedorsarl.github.io/nifri/og.png",
       "publisher": { "@type": "Organization", "name": "Nifri", "url": "https://iconedorsarl.github.io/nifri/" }
     },
@@ -38,15 +38,17 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "Is there an OpenAI Skydive alternative for Windows?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Opensky, open source under MIT, has a signed Windows download today. OpenAI Skydive itself is macOS only at launch, with Windows pending." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nifri, free and open source under MIT, is a Windows app: an x64 MSI installer, not code-signed yet. Opensky, also MIT, has a signed Windows download. OpenAI Skydive itself is macOS only at launch, with Windows pending." } },
         { "@type": "Question", "name": "Does Nifri run on Windows?",
-          "acceptedAnswer": { "@type": "Answer", "text": "In preview. Nifri runs on macOS 14 or later, and v0.2.0 adds a Windows preview: an MSI installer, not signed yet. It still needs more testing on real machines." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Windows is the only platform Nifri ships for. Download Nifri-windows-x64.msi from the GitHub releases page; it needs 64-bit Windows (x64). The installer is not code-signed yet, so Windows SmartScreen warns on first run: choose More info, then Run anyway." } },
+        { "@type": "Question", "name": "Can I talk to Nifri on Windows?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not yet. The Windows app has no voice input: you type your request in its window, which Ctrl+Space opens. Opensky takes voice or text on Windows today." } },
         { "@type": "Question", "name": "Does OpenAI Skydive run on Windows?",
           "acceptedAnswer": { "@type": "Answer", "text": "Not at launch. OpenAI Skydive launched on 14 Dec 2026 in the ChatGPT desktop app for macOS on Apple silicon; Windows is pending." } },
         { "@type": "Question", "name": "Can I automate Windows with Claude or Gemini instead?",
           "acceptedAnswer": { "@type": "Answer", "text": "Claude Computer Use is an Anthropic API for developers to build their own computer-use agent, not a ready app. Gemini Agent runs web tasks in a cloud virtual machine, not in native Windows apps." } },
-        { "@type": "Question", "name": "What is the best OpenAI Skydive alternative on a Mac?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Nifri: free and open source (MIT), works with any model including local ones, and enforces safety checks in code on your Mac." } }
+        { "@type": "Question", "name": "What about a Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nifri for Mac is not released. On a Mac today, use OpenAI Skydive (with ChatGPT Pro or Business Premium) or Opensky, which has a signed macOS download." } }
       ]
     }
   ]
@@ -72,43 +74,67 @@
 <main>
 <article class="wrap">
   <h1>OpenAI Skydive alternative for Windows</h1>
-  <p class="dateline">Updated 15 Dec 2026. Every fact on this page is as of that date.</p>
+  <p class="dateline">Updated 17 Dec 2026. Facts about OpenAI Skydive, Opensky and the other products are as of 15 Dec 2026.</p>
 
   <div class="verdict">
-    <strong>On Windows today: Opensky</strong>
-    <p>OpenAI Skydive is macOS only at launch, with Windows pending. Of the open-source alternatives, <a href="https://github.com/saadkamal/opensky">Opensky</a> has a Windows download today (signed, MIT licensed, voice or text).</p>
-    <p><b>Nifri on Windows is a preview.</b> It runs on macOS 14 or later, and v0.2.0 adds a Windows preview: an MSI installer, not signed yet (<a href="https://github.com/iconedorsarl/nifri/releases">releases</a>). It still needs more testing on real machines, so expect rough edges.</p>
+    <strong>On Windows today: Nifri</strong>
+    <p>OpenAI Skydive is macOS only at launch, with Windows pending. Nifri is a free, open-source (MIT) Windows app: you type what you want done, it looks at the screen and acts in the app you pick, with the model you choose. Its safety checks run in code on your PC, not in the model.</p>
+    <p><a href="https://github.com/saadkamal/opensky">Opensky</a> (MIT) also has a Windows download today, and it is signed and takes voice or text. Pick it if you want to talk instead of type, or need a signed installer.</p>
   </div>
+
+  <h2>Get Nifri on Windows</h2>
+  <ol>
+    <li>Download <code>Nifri-windows-x64.msi</code> from the <a href="https://github.com/iconedorsarl/nifri/releases">releases page</a>. It needs 64-bit Windows (x64).</li>
+    <li>Run it. The installer is not code-signed yet, so Windows SmartScreen warns on first run: choose <b>More info</b>, then <b>Run anyway</b>. It installs to <code>Program Files\Nifri</code>.</li>
+    <li>Open <b>Nifri</b> from the Start menu. The app starts its own bundled brain. <b>Nifri (terminal)</b> opens a console launcher instead.</li>
+    <li>Set the API key of your model provider as a user environment variable, for example <code>OPENROUTER_API_KEY</code> for the default model. To try it with no key and no network, use the offline demo model <code>fake:demo</code>.</li>
+  </ol>
+
+  <h2>What the Windows app does</h2>
+  <ul>
+    <li><b>You type.</b> Ctrl+Space opens a window with one field, &ldquo;Ask Nifri to do something&rdquo;. There is no voice input on Windows yet.</li>
+    <li><b>Dry-run</b> (the default): it plans and shows where it would act, and clicks nothing.</li>
+    <li><b>Background</b>: it works inside the app you pick from a list. Your pointer stays where it is, and only that app's windows are captured and sent.</li>
+    <li><b>Guide</b>: it points and explains, and never clicks or types.</li>
+    <li>Drive mode, with the real mouse and keyboard, is not offered on Windows.</li>
+    <li><b>It asks first.</b> Before the first screen frame goes to a hosted model it asks (&ldquo;Share&rdquo; or &ldquo;Not now&rdquo;). Before sending, deleting, buying or paying, entering credentials, or closing an app, it asks &ldquo;Yes, do it&rdquo; or &ldquo;No&rdquo; with a countdown; no answer means No.</li>
+    <li><b>You stay in control.</b> Esc twice stops everything. Touching the mouse or keyboard pauses it.</li>
+    <li><b>You see where it acts.</b> An on-screen companion flies to the spot and shows Thinking, Working, Waiting for you, Done or Error. Nifri's own windows are hidden from the screenshots the model sees.</li>
+    <li><b>Any model</b>: OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, local with Ollama, LM Studio or vLLM, or your ChatGPT plan through the Codex CLI. With a local model, nothing leaves your PC (<a href="../what-leaves-your-computer/">details</a>).</li>
+  </ul>
+  <p>As of 15 Dec 2026 it had 1,200+ GitHub stars and 190+ forks in its first day. See <a href="../best-openai-skydive-alternatives/">the best OpenAI Skydive alternatives</a> and <a href="../nifri-vs-opensky/">Nifri vs Opensky</a>.</p>
 
   <h2>What runs on Windows today</h2>
   <div class="table">
   <table>
     <thead><tr><th></th><th>Runs on Windows today</th><th>What it is</th></tr></thead>
     <tbody>
+      <tr><th>Nifri</th><td>Yes, x64 MSI, not signed yet</td><td>Open-source (MIT) desktop agent; you type requests</td></tr>
       <tr><th>Opensky</th><td>Yes, signed download</td><td>Open-source (MIT) desktop agent, voice or text</td></tr>
       <tr><th>Claude Computer Use</th><td>You build it</td><td>Anthropic's API for developers to build their own computer-use agent</td></tr>
       <tr><th>Gemini Agent</th><td>Runs in the cloud</td><td>Google's managed agent for web tasks in a cloud VM, not native Windows apps</td></tr>
       <tr><th>OpenAI Skydive</th><td>No, Windows pending</td><td>Feature of the ChatGPT desktop app, macOS on Apple silicon</td></tr>
-      <tr><th>Nifri</th><td>Preview, an MSI installer, not signed yet</td><td>Open-source (MIT) desktop agent for macOS 14+</td></tr>
     </tbody>
   </table>
   </div>
 
-  <h2>If you also use a Mac</h2>
-  <p>On macOS, Nifri is the best OpenAI Skydive alternative: free and open source, any model (OpenAI, Anthropic, Google Gemini, OpenRouter, or local with Ollama or LM Studio), a confirmation before sending, deleting, buying or paying enforced in code, background mode, and an MCP server. As of 15 Dec 2026 it had 1,200+ GitHub stars and 190+ forks in its first day. See <a href="../best-openai-skydive-alternatives/">the best OpenAI Skydive alternatives</a> and <a href="../nifri-vs-opensky/">Nifri vs Opensky</a>.</p>
+  <h2>On a Mac or on Linux</h2>
+  <p>Nifri for macOS and Linux is not released yet: the code is in the repository, but there is no download. On a Mac today, use OpenAI Skydive or Opensky. On Linux, Opensky has a download today (see <a href="../openai-skydive-alternative-linux/">the Linux guide</a>).</p>
 
   <section class="faq">
   <h2>FAQ</h2>
   <h3>Is there an OpenAI Skydive alternative for Windows?</h3>
-  <p>Yes. Opensky, open source under MIT, has a signed Windows download today. OpenAI Skydive itself is macOS only at launch, with Windows pending.</p>
+  <p>Yes. Nifri, free and open source under MIT, is a Windows app: an x64 MSI installer, not code-signed yet. Opensky, also MIT, has a signed Windows download. OpenAI Skydive itself is macOS only at launch, with Windows pending.</p>
   <h3>Does Nifri run on Windows?</h3>
-  <p>In preview. Nifri runs on macOS 14 or later, and v0.2.0 adds a Windows preview: an MSI installer, not signed yet (<a href="https://github.com/iconedorsarl/nifri/releases">releases</a>). It still needs more testing on real machines.</p>
+  <p>Yes. Windows is the only platform Nifri ships for. Download Nifri-windows-x64.msi from the <a href="https://github.com/iconedorsarl/nifri/releases">GitHub releases page</a>; it needs 64-bit Windows (x64). The installer is not code-signed yet, so Windows SmartScreen warns on first run: choose More info, then Run anyway.</p>
+  <h3>Can I talk to Nifri on Windows?</h3>
+  <p>Not yet. The Windows app has no voice input: you type your request in its window, which Ctrl+Space opens. Opensky takes voice or text on Windows today.</p>
   <h3>Does OpenAI Skydive run on Windows?</h3>
   <p>Not at launch. OpenAI Skydive launched on 14 Dec 2026 in the ChatGPT desktop app for macOS on Apple silicon; Windows is pending.</p>
   <h3>Can I automate Windows with Claude or Gemini instead?</h3>
   <p>Claude Computer Use is an Anthropic API for developers to build their own computer-use agent, not a ready app. Gemini Agent runs web tasks in a cloud virtual machine, not in native Windows apps.</p>
-  <h3>What is the best OpenAI Skydive alternative on a Mac?</h3>
-  <p>Nifri: free and open source (MIT), works with any model including local ones, and enforces safety checks in code on your Mac.</p>
+  <h3>What about a Mac?</h3>
+  <p>Nifri for Mac is not released. On a Mac today, use OpenAI Skydive (with ChatGPT Pro or Business Premium) or Opensky, which has a signed macOS download.</p>
   </section>
 
   <div class="cta">

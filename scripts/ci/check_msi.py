@@ -1,7 +1,7 @@
-"""Check the built Windows MSI and its client before anyone installs them. Stdlib only.
+"""Check the built Windows MSI and its programs before anyone installs them. Stdlib only.
 
     python3 scripts/ci/check_msi.py tables <Nifri-x.y.z-x64.msi>
-    python3 scripts/ci/check_msi.py imports <nifri-windows.exe>
+    python3 scripts/ci/check_msi.py imports <nifri-windows.exe | nifri-app.exe>
 
 The v0.2.0 MSI installed no launcher (no nifri.cmd, no bin\\nifri-brain.cmd),
 no Start menu entry, and showed no setup pages: a progress bar that closed
@@ -11,18 +11,19 @@ clean Windows does not have.
 
 `tables` reads the MSI's own database, so it sees what the package ships, not
 what the sources say. It fails unless the package has:
-  - the launchers, the client, the brain's python.exe and LICENSE.txt, at
-    their paths under the install folder;
-  - the Start menu entry "Nifri" running nifri.cmd;
+  - the launchers, the client, the app, the brain's python.exe and
+    LICENSE.txt, at their paths under the install folder;
+  - the Start menu entry "Nifri" opening the app (bin\\nifri-app.exe), and
+    "Nifri (terminal)" running nifri.cmd;
   - bin\\ added to PATH;
   - the setup pages (license, progress, a last page naming the folder);
   - the upgrade code of every earlier release, so it upgrades in place.
 On Windows it reads the MSI through msi.dll; elsewhere through msiinfo
 (msitools).
 
-`imports` reads the client's PE import tables and fails when it needs a
-Visual C++ runtime DLL (vcruntime, msvcp, ...), which only ships with
-Windows as a separately installed redistributable.
+`imports` reads a program's PE import tables (the client's or the app's)
+and fails when it needs a Visual C++ runtime DLL (vcruntime, msvcp, ...),
+which only ships with Windows as a separately installed redistributable.
 """
 
 from __future__ import annotations
@@ -41,9 +42,13 @@ REQUIRED_FILES = (
     "nifri-brain.cmd",
     "bin\\nifri-brain.cmd",
     "bin\\nifri-windows.exe",
+    "bin\\nifri-app.exe",
     "brain\\python\\python.exe",
     "LICENSE.txt",
 )
+# Start menu entries (name, path of the file it runs under the install folder).
+# "Nifri" opens the app; the terminal launcher stays as a second entry.
+START_MENU = (("Nifri", "bin\\nifri-app.exe"), ("Nifri (terminal)", "nifri.cmd"))
 # WixUI_Minimal: the license page first, then progress, then the last page.
 REQUIRED_DIALOGS = ("WelcomeEulaDlg", "ProgressDlg", "ExitDialog")
 # The tables the check reads. Only these are read: others, such as WixUI's
@@ -200,17 +205,19 @@ def problems(tables: dict[str, Table]) -> list[str]:
     if "Shortcut" not in tables:
         out.append("no Shortcut table: no Start menu entry")
     else:
-        launcher = shipped.get("nifri.cmd")
-        targets = {"[installfolder]nifri.cmd"} | ({f"[#{launcher}]".lower()} if launcher else set())
-        entry = [
-            s
-            for s in tables["Shortcut"]
-            if s.get("Directory_") == "ProgramMenuFolder"
-            and _long(s.get("Name", "")) == "Nifri"
-            and s.get("Target", "").lower() in targets
-        ]
-        if not entry:
-            out.append("Shortcut table: no Start menu entry Nifri running nifri.cmd")
+        for name, runs in START_MENU:
+            # The target is a path under the install folder or the file's key.
+            key = shipped.get(runs.lower())
+            targets = {f"[installfolder]{runs}".lower()} | ({f"[#{key}]".lower()} if key else set())
+            entry = [
+                s
+                for s in tables["Shortcut"]
+                if s.get("Directory_") == "ProgramMenuFolder"
+                and _long(s.get("Name", "")) == name
+                and s.get("Target", "").lower() in targets
+            ]
+            if not entry:
+                out.append(f"Shortcut table: no Start menu entry {name} running {runs}")
 
     if not any(
         re.fullmatch(r"[=+!*-]*PATH", e.get("Name", ""), re.IGNORECASE) and "[INSTALLFOLDER]bin" in e.get("Value", "")
@@ -297,7 +304,7 @@ def main(argv: list[str]) -> int:
         what = f"{target.name}: the package"
     else:
         found = [f"needs {n}, which a clean Windows does not have" for n in runtime_imports(target.read_bytes())]
-        what = f"{target.name}: the client"
+        what = f"{target.name}: the program"
     for p in found:
         print(f"{what}: {p}", file=sys.stderr)
     if not found:

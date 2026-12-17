@@ -3,7 +3,9 @@
   Build the Nifri MSI for Windows x64: the client and the bundled brain.
 
 .DESCRIPTION
-  1. cargo build --locked --release of nifri-windows.
+  1. cargo build --locked --release of nifri-windows: the command-line client
+     (nifri-windows.exe) and the app (nifri-app.exe, the Start menu entry).
+     Both go in bin\: the app finds the bundled brain from there.
   2. The python.org Windows embeddable Python (pinned version and SHA-256
      below). Its python.exe, DLLs and .pyd files are signed by the Python
      Software Foundation, so Windows Smart App Control (signed or reputable
@@ -59,14 +61,17 @@ $CargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $HOME ".c
 $PreviousRustFlags = $env:RUSTFLAGS
 try {
   $env:RUSTFLAGS = "-C target-feature=+crt-static --remap-path-prefix=$Root=nifri --remap-path-prefix=$CargoHome=cargo"
-  cargo build --locked --release --manifest-path (Join-Path $Root "clients\Cargo.toml") -p nifri-windows --bin nifri-windows
+  cargo build --locked --release --manifest-path (Join-Path $Root "clients\Cargo.toml") -p nifri-windows --bin nifri-windows --bin nifri-app
   if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
 } finally {
   $env:RUSTFLAGS = $PreviousRustFlags
 }
 Copy-Item -LiteralPath (Join-Path $Root "clients\target\release\nifri-windows.exe") -Destination (Join-Path $Stage "bin")
+Copy-Item -LiteralPath (Join-Path $Root "clients\target\release\nifri-app.exe") -Destination (Join-Path $Stage "bin")
 & $HostPython -I (Join-Path $Root "scripts\ci\check_msi.py") imports (Join-Path $Stage "bin\nifri-windows.exe")
 if ($LASTEXITCODE -ne 0) { throw "the client needs a Visual C++ runtime DLL (see above)" }
+& $HostPython -I (Join-Path $Root "scripts\ci\check_msi.py") imports (Join-Path $Stage "bin\nifri-app.exe")
+if ($LASTEXITCODE -ne 0) { throw "the app needs a Visual C++ runtime DLL (see above)" }
 
 Write-Host "2/4 python.org embeddable Python $PythonVersion, checked and signed"
 $PythonUrl = "https://www.python.org/ftp/python/$PythonVersion/python-$PythonVersion-embed-amd64.zip"
@@ -233,11 +238,11 @@ if ($LASTEXITCODE -ne 0) { throw "the bundled brain does not import" }
 # What mcp needs of the pruned pywin32 (Job Objects for stdio child processes).
 & $Python -I -B -c "import pywintypes, win32api, win32con, win32job, mcp.os.win32.utilities; print('pywin32 ok')"
 if ($LASTEXITCODE -ne 0) { throw "pywin32 as pruned does not import" }
-# The launchers: nifri.cmd (the Start menu entry) starts the brain through
-# nifri-brain.cmd and asks for tasks; bin\nifri-brain.cmd runs that one
-# from PATH, which holds only bin\ (public #1105). cmd.exe runs them, so no
-# new program ships. Written with CRLF line ends: cmd can miss a `goto` label
-# in a file with LF only, whatever the checkout's line ends are.
+# The launchers: nifri.cmd (the Start menu entry "Nifri (terminal)") starts
+# the brain through nifri-brain.cmd and asks for tasks; bin\nifri-brain.cmd
+# runs that one from PATH, which holds only bin\ (public #1105). cmd.exe runs
+# them. Written with CRLF line ends: cmd can miss a `goto` label in a file
+# with LF only, whatever the checkout's line ends are.
 function Test-Ascii([string] $Text) { -not @($Text.ToCharArray() | Where-Object { [int] $_ -gt 127 }) }
 foreach ($Launcher in @("nifri.cmd", "nifri-brain.cmd", "bin\nifri-brain.cmd")) {
   $Text = [IO.File]::ReadAllText((Join-Path $Here $Launcher))
@@ -255,8 +260,8 @@ $Body = $LicenseText.Replace('\', '\\').Replace('{', '\{').Replace('}', '\}') -r
 
 # Nothing in the package may name the checkout or the stage folder: fail the
 # build if any file does. The cargo home (the build user's profile) is checked
-# in the files we build ourselves: the client, the brain's own package, its
-# dist-info and the launcher. Not in the prebuilt PyPI wheels: their Rust
+# in the files we build ourselves: the client and the app, the brain's own
+# package, its dist-info and the launcher. Not in the prebuilt PyPI wheels: their Rust
 # extensions (cryptography, pydantic-core, rpds-py) are built by their
 # maintainers on GitHub-hosted runners and carry that runner's
 # C:\Users\runneradmin\.cargo paths, the same string as this runner's cargo
@@ -275,8 +280,8 @@ if ($Hits) {
   throw "build-machine paths left in the package (see above)"
 }
 
-# What still ships unsigned: the client (until it has a code-signing
-# certificate) and the compiled parts of some dependency wheels. Smart App
+# What still ships unsigned: the client and the app (until they have a
+# code-signing certificate) and the compiled parts of some dependency wheels. Smart App
 # Control judges these by reputation, not signature.
 $Unsigned = @(Get-ChildItem -LiteralPath $Stage -Recurse -File | Where-Object $PeFilter |
   Where-Object { (Get-AuthenticodeSignature -LiteralPath $_.FullName).Status -ne "Valid" })

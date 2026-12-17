@@ -477,73 +477,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
 
 [[package]]
-name = "nifri-client-core"
-version = "0.3.0"
-dependencies = [
- "nifri-protocol",
- "getrandom",
- "serde",
- "serde_json",
- "tungstenite",
-]
-
-[[package]]
-name = "nifri-gate"
-version = "0.3.0"
-dependencies = [
- "fancy-regex",
- "nifri-lines",
- "nifri-pycompat",
- "regex",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "nifri-lines"
-version = "0.3.0"
-dependencies = [
- "nifri-pycompat",
- "serde_json",
-]
-
-[[package]]
-name = "nifri-linux"
-version = "0.3.0"
-dependencies = [
- "nifri-client-core",
- "jpeg-encoder",
- "pipewire",
- "serde",
- "serde_json",
- "x11rb",
- "zbus",
-]
-
-[[package]]
-name = "nifri-protocol"
-version = "0.3.0"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "nifri-pycompat"
-version = "0.3.0"
-dependencies = [
- "fancy-regex",
-]
-
-[[package]]
-name = "nifri-windows"
-version = "0.3.0"
-dependencies = [
- "nifri-client-core",
- "windows",
-]
-
-[[package]]
 name = "futures-core"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -781,6 +714,75 @@ name = "minimal-lexical"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a"
+
+[[package]]
+name = "nifri-client-core"
+version = "0.3.0"
+dependencies = [
+ "getrandom",
+ "nifri-protocol",
+ "serde",
+ "serde_json",
+ "tungstenite",
+]
+
+[[package]]
+name = "nifri-gate"
+version = "0.3.0"
+dependencies = [
+ "fancy-regex",
+ "nifri-lines",
+ "nifri-pycompat",
+ "regex",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "nifri-lines"
+version = "0.3.0"
+dependencies = [
+ "nifri-pycompat",
+ "serde_json",
+]
+
+[[package]]
+name = "nifri-linux"
+version = "0.3.0"
+dependencies = [
+ "jpeg-encoder",
+ "nifri-client-core",
+ "pipewire",
+ "serde",
+ "serde_json",
+ "x11rb",
+ "zbus",
+]
+
+[[package]]
+name = "nifri-protocol"
+version = "0.3.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "nifri-pycompat"
+version = "0.3.0"
+dependencies = [
+ "fancy-regex",
+]
+
+[[package]]
+name = "nifri-windows"
+version = "0.3.0"
+dependencies = [
+ "nifri-client-core",
+ "serde_json",
+ "windows",
+ "windows-numerics",
+]
 
 [[package]]
 name = "nix"

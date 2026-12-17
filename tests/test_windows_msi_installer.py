@@ -3,9 +3,10 @@
 The v0.2.0 MSI had no setup screens and no Start menu entry: it copied files
 to Program Files and added bin\\ to PATH, so to a new user it looked like
 nothing happened. The installer now shows the license, its progress and a
-last page that names the install folder; a Start menu entry starts the brain
-and asks for tasks through a cmd launcher (no new program); and Apps and
-features lists Nifri. The CI and release msi jobs install the built MSI,
+last page that names the install folder; the Start menu entry "Nifri" opens
+the app (bin\\nifri-app.exe, which starts the bundled brain itself), a second
+entry "Nifri (terminal)" starts the brain and asks for tasks through a cmd
+launcher; and Apps and features lists Nifri. The CI and release msi jobs install the built MSI,
 check all of that and remove it (check-msi.ps1). These tests read the files;
 the MSI is built and installed on Windows in CI.
 """
@@ -44,14 +45,19 @@ def test_the_package_keeps_its_identity():
     assert pkg.find(f"{W}MajorUpgrade") is not None
 
 
-def test_a_start_menu_entry_runs_the_launcher():
+def test_the_start_menu_opens_the_app_and_keeps_the_terminal_launcher():
     pkg = wxs().find(f"{W}Package")
     menu = [d for d in pkg.findall(f"{W}StandardDirectory") if d.get("Id") == "ProgramMenuFolder"]
     assert len(menu) == 1
     (comp,) = menu[0].findall(f"{W}Component")
-    (link,) = comp.findall(f"{W}Shortcut")
-    assert link.get("Name") == "Nifri" and link.get("Target") == "[INSTALLFOLDER]nifri.cmd"
-    assert link.get("WorkingDirectory") == "INSTALLFOLDER"
+    links = {link.get("Name"): link for link in comp.findall(f"{W}Shortcut")}
+    assert set(links) == {"Nifri", "Nifri (terminal)"}
+    # The app sits in bin\ next to nifri-windows.exe: that is where it finds the brain.
+    assert links["Nifri"].get("Target") == "[INSTALLFOLDER]bin\\nifri-app.exe"
+    assert links["Nifri (terminal)"].get("Target") == "[INSTALLFOLDER]nifri.cmd"
+    for link in links.values():
+        assert link.get("WorkingDirectory") == "INSTALLFOLDER"
+        assert link.get("Description")
     key = comp.find(f"{W}RegistryValue")
     assert key.get("KeyPath") == "yes" and key.get("Root") == "HKCU"  # ICE43
     feature = pkg.find(f"{W}Feature")
@@ -154,10 +160,11 @@ def test_the_build_pins_the_ui_extension_and_passes_the_license():
     assert "{\\rtf1\\ansi" in SCRIPT and ".Replace('{', '\\{').Replace('}', '\\}')" in SCRIPT
 
 
-def test_no_new_program_ships_for_the_start_menu():
-    # The only program the build copies in is the client; cmd.exe runs the launchers.
+def test_the_build_ships_the_client_and_the_app_and_the_launchers():
+    # The programs the build copies in: the client and the app; cmd.exe runs the launchers.
     copied = re.findall(r"Copy-Item -LiteralPath \(Join-Path [^)]*\"([^\"]+\.exe)\"\)", SCRIPT)
-    assert copied == ["clients\\target\\release\\nifri-windows.exe"]
+    assert copied == ["clients\\target\\release\\nifri-windows.exe", "clients\\target\\release\\nifri-app.exe"]
+    assert "-p nifri-windows --bin nifri-windows --bin nifri-app" in SCRIPT
     assert 'foreach ($Launcher in @("nifri.cmd", "nifri-brain.cmd", "bin\\nifri-brain.cmd"))' in SCRIPT
     assert '($Text -replace "`r?`n", "`r`n")' in SCRIPT, "launchers are written with CRLF"
 
@@ -323,7 +330,11 @@ def test_ci_and_release_install_check_and_remove_the_msi():
     for needle in (
         'DisplayName -ceq "Nifri"',
         "Start Menu\\Programs\\Nifri.lnk",
+        "Start Menu\\Programs\\Nifri (terminal).lnk",
+        'Join-Path $InstallDir "bin\\nifri-app.exe"',
         'Join-Path $InstallDir "nifri.cmd"',
+        '"bin\\nifri-app.exe", "brain\\python\\python.exe"',
+        "foreach ($Lnk in @($Shortcut, $TerminalShortcut))",
         "/qn",
         "/l*v",
         "-notin @(0, 3010, 1641)",
