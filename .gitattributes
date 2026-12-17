@@ -1,0 +1,5 @@
+# LF everywhere (CI runs on macOS and Linux, ruff format expects LF);
+# Windows batch launchers keep CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
