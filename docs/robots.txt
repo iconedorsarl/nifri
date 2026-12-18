@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iconedorsarl.github.io/nifri/sitemap.xml

@@ -1,0 +1,93 @@
+<!--
+  Nifri for Windows: the app (bin\nifri-app.exe: a window and the on-screen
+  companion), the command-line client (bin\nifri-windows.exe) and the bundled
+  brain (python.org's signed embeddable CPython with the brain and its pinned
+  dependencies). WiX Toolset 5 and its UI extension, built by build-msi.ps1,
+  which stages the files and passes the three variables below.
+  Per-machine install into Program Files; bin\ goes on PATH. The Start menu
+  entry "Nifri" opens the app, which starts the bundled brain itself; a second
+  entry, "Nifri (terminal)", runs nifri.cmd, which starts the brain and asks
+  for tasks in a console. The installer shows the license, progress, and a
+  last page that says where Nifri went and how to start it. Apps and features
+  lists it.
+
+  In French: the WixUI pages come from the UI extension's fr-FR strings
+  (build-msi.ps1 passes -culture fr-FR), and the text authored here is French.
+  Language 1036 (French, France) is the package's ProductLanguage; codepage
+  1252 holds the accents of those strings in the MSI database. The license
+  page shows LICENSE as it is, in English: it is the legal text.
+
+  Built on the public msi job, which also installs it, checks the Start menu
+  entries and the Apps and features entry, and removes it (check-msi.ps1).
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package
+      Name="Nifri"
+      Manufacturer="Nifri"
+      Version="$(var.Version)"
+      UpgradeCode="8CE23E8A-4ACA-422D-93C7-FC73103F1D20"
+      Scope="perMachine"
+      Language="1036"
+      Codepage="1252"
+      Compressed="yes">
+    <MajorUpgrade DowngradeErrorMessage="Une version plus récente de Nifri est déjà installée." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Apps and features: links. No Modify button (there is one feature):
+         WixUI_Minimal below sets ARPNOMODIFY itself, and setting it here too
+         fails the build (WIX0091, duplicate property). -->
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/iconedorsarl/nifri" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/iconedorsarl/nifri/issues" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Nifri" />
+    </StandardDirectory>
+
+    <!-- Everything build-msi.ps1 staged: bin\ (both programs), brain\, nifri.cmd, nifri-brain.cmd, LICENSE.txt. -->
+    <ComponentGroup Id="Staged" Directory="INSTALLFOLDER">
+      <Files Include="$(var.StageDir)\**" />
+    </ComponentGroup>
+
+    <Component Id="PathEntry" Directory="INSTALLFOLDER" Guid="5B0D6E43-2C55-4B7A-9E0E-4C1E8F0B9A21">
+      <Environment Id="NifriPath" Name="PATH" Value="[INSTALLFOLDER]bin" Permanent="no" Part="last" Action="set" System="yes" />
+    </Component>
+
+    <!-- The Start menu entries, for all users (ProgramMenuFolder is the common
+         Start menu in a per-machine install). "Nifri" opens the app; it must
+         stay in bin\ next to nifri-windows.exe, with brain\ beside bin\, to
+         find and start the bundled brain. "Nifri (terminal)" is the console
+         launcher, run by cmd.exe. A shortcut's component needs a registry key
+         path under HKCU (ICE43), as in WiX's own Start menu example. -->
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuEntry" Guid="3F6C1B7A-9D2E-4E51-A8C4-6B0F2D9E7C13">
+        <Shortcut Id="NifriStart"
+                  Name="Nifri"
+                  Description="Demandez à Nifri de faire quelque chose sur votre PC"
+                  Target="[INSTALLFOLDER]bin\nifri-app.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <Shortcut Id="NifriTerminal"
+                  Name="Nifri (terminal)"
+                  Description="Lancer le cerveau de Nifri et lui donner des tâches dans une console"
+                  Target="[INSTALLFOLDER]nifri.cmd"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\Nifri" Name="StartMenuEntry" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="Nifri" Level="1">
+      <ComponentGroupRef Id="Staged" />
+      <ComponentRef Id="PathEntry" />
+      <ComponentRef Id="StartMenuEntry" />
+    </Feature>
+
+    <!-- License, progress and a last page. The last page names the folder,
+         set at run time so [INSTALLFOLDER] is the real one. -->
+    <ui:WixUI Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
+    <SetProperty Id="WIXUI_EXITDIALOGOPTIONALTEXT"
+                 Value="Nifri est installé dans [INSTALLFOLDER]. Lancez-le depuis le menu Démarrer : Nifri."
+                 After="CostFinalize"
+                 Sequence="ui" />
+  </Package>
+</Wix>

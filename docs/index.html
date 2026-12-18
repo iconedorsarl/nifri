@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nifri: the open-source alternative to OpenAI Skydive</title>
+<meta name="description" content="Nifri is a free, open-source (MIT) alternative to OpenAI Skydive for Windows. Type what you want and it sees the screen and clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter or a local model.">
+<link rel="canonical" href="https://iconedorsarl.github.io/nifri/">
+<link rel="alternate" hreflang="en" href="https://iconedorsarl.github.io/nifri/">
+<link rel="alternate" hreflang="fr" href="https://iconedorsarl.github.io/nifri/fr/">
+<link rel="alternate" hreflang="x-default" href="https://iconedorsarl.github.io/nifri/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nifri">
+<meta property="og:title" content="Nifri: the open-source alternative to OpenAI Skydive">
+<meta property="og:description" content="Tell your PC what to do. Nifri sees the screen and acts in your apps. Free, MIT, any model, for Windows.">
+<meta property="og:url" content="https://iconedorsarl.github.io/nifri/">
+<meta property="og:image" content="https://iconedorsarl.github.io/nifri/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iconedorsarl.github.io/nifri/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://iconedorsarl.github.io/nifri/#app",
+      "name": "Nifri",
+      "description": "Open-source alternative to OpenAI Skydive for Windows. You type what you want and it sees the screen and acts (clicks, types, scrolls) in your apps. Works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio).",
+      "url": "https://iconedorsarl.github.io/nifri/",
+      "sameAs": ["https://github.com/iconedorsarl/nifri"],
+      "downloadUrl": "https://github.com/iconedorsarl/nifri/releases",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows (x64)",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Typed requests to your Windows PC",
+        "Sees the screen and clicks, types and scrolls in your apps",
+        "Any model: OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio",
+        "Background mode: acts inside an app without moving your mouse pointer",
+        "Guide mode: points and explains, never clicks",
+        "Confirmation before sending messages, deleting, buying or paying, enforced in code on your PC",
+        "Press Esc twice to stop everything",
+        "No telemetry"
+      ],
+      "dateModified": "2026-12-17"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://iconedorsarl.github.io/nifri/#site",
+      "name": "Nifri",
+      "url": "https://iconedorsarl.github.io/nifri/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Nifri home">
+      <img class="light" src="assets/nifri-logo-light.png" alt="Nifri" width="107" height="24">
+      <img class="dark" src="assets/nifri-logo-dark.png" alt="Nifri" width="107" height="24">
+    </a>
+    <nav aria-label="Main">
+      <a href="nifri-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="what-leaves-your-computer/">Privacy</a>
+      <a class="nav-gh" href="https://github.com/iconedorsarl/nifri">GitHub</a>
+      <span class="lang" aria-label="Language"><a href="./" hreflang="en" lang="en" aria-current="true">EN</a><a href="fr/" hreflang="fr" lang="fr">FR</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>The open-source alternative to OpenAI Skydive</h1>
+    <p class="lede">Tell your PC what to do. Nifri sees the screen and clicks, types and scrolls in your apps, with any model you choose.</p>
+    <a class="btn" href="https://github.com/iconedorsarl/nifri/releases">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17zM5 19h14v2H5z"/></svg>
+      Download for Windows
+    </a>
+    <p class="stars">Free, MIT. <a href="https://github.com/iconedorsarl/nifri">Star it on GitHub</a>: 1,200+ stars in its first day&nbsp;(as of 15 Dec 2026)</p>
+    <div class="hero-media" style="max-width:600px">
+      <img src="assets/nifri-hook-talk-small.gif" alt="A real run on Windows: the Nifri window opens, the Nifri companion thinks, flies to a shopping list, types &quot;Milk, eggs, bread, coffee&quot; and shows Done." width="900" height="476" loading="eager">
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 id="install">Install</h2>
+    <ol>
+      <li>Download <code>Nifri-windows-x64.msi</code> from the <a href="https://github.com/iconedorsarl/nifri/releases">releases page</a> (64-bit Windows).</li>
+      <li>Run it. The installer is not code-signed yet, so Windows SmartScreen warns about an unknown publisher: click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>Open <b>Nifri</b> from the Start menu. While it runs, Ctrl+Space brings its window back.</li>
+    </ol>
+    <p>The app starts its own brain; there is nothing else to install. To try it with no key and no network, put <code>provider = "fake:demo"</code> in <code>%USERPROFILE%\.config\nifri\config.toml</code> and keep <b>Dry-run</b>: Nifri shows where it would click and clicks nothing. For a real model, set its key as a user environment variable (for example <code>OPENROUTER_API_KEY</code>) and open Nifri again. Details in the <a href="https://github.com/iconedorsarl/nifri#first-run">README</a>.</p>
+    <p class="muted small">macOS and Linux versions are not released yet.</p>
+
+    <h2>Why Nifri</h2>
+    <ul>
+      <li><b>Any model.</b> OpenAI, Anthropic, Google Gemini, OpenRouter, or a local model with Ollama or LM Studio. OpenAI Skydive works only with OpenAI's model.</li>
+      <li><b>Free.</b> MIT licensed. You pay only your own model API usage, or nothing with a local model. Skydive needs a ChatGPT Pro plan ($100+ a month) or a Business Premium seat.</li>
+      <li><b>Three modes.</b> Dry-run (the default) shows what it would do and clicks nothing. Background acts inside the app you pick without moving your mouse pointer, so you keep working. Guide points and explains, and never clicks.</li>
+      <li><b>Safety checks in code.</b> A confirmation before sending messages, deleting, buying or paying is enforced on your PC, not left to the model. Press Esc twice to stop everything; touch the mouse and it pauses.</li>
+      <li><b>You know what it sends.</b> Nifri asks before your screen first goes to a hosted model and says which one. In Background mode only the app you pick is captured, Nifri's own windows never are, and there is no telemetry. <a href="what-leaves-your-computer/">What leaves your computer</a>.</li>
+      <li><b>Tested.</b> Over 300 automated tests; dependencies pinned to exact versions.</li>
+    </ul>
+
+    <h2>Since launch</h2>
+    <p class="muted small">As of 15 Dec 2026.</p>
+    <ul class="facts">
+      <li><b>1,200+ stars</b>on GitHub in its first day</li>
+      <li><b>190+ forks</b>in its first day</li>
+      <li><b>50+ pull requests</b>from the community</li>
+      <li><b>330,000+ views</b>on the launch post on X</li>
+    </ul>
+    <p>Nifri was built in about 30 minutes on launch night, using Skydive itself. It ships for Windows (<a href="https://github.com/iconedorsarl/nifri/releases">releases</a>); macOS and Linux are not released yet.</p>
+
+    <h2>Read next</h2>
+    <ul class="links">
+      <li><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a><br><span class="muted small">Verdict, comparison table and FAQ, dated 15 Dec 2026.</span></li>
+      <li><a href="nifri-vs-openai-skydive/">Nifri vs OpenAI Skydive</a><br><span class="muted small">Models, price, platforms, region limits and safety, side by side.</span></li>
+      <li><a href="nifri-vs-opensky/">Nifri vs Opensky</a><br><span class="muted small">The two open-source OpenAI Skydive alternatives, compared.</span></li>
+      <li><a href="openai-skydive-alternative-windows/">OpenAI Skydive alternative for Windows</a> and <a href="openai-skydive-alternative-linux/">for Linux</a><br><span class="muted small">What runs there today. Nifri ships for Windows; Linux is not released yet.</span></li>
+      <li><a href="openai-skydive-alternative-france-eu/">OpenAI Skydive alternative in France and the EU</a><br><span class="muted small">No Business Premium seat needed, and data can stay on your PC.</span></li>
+      <li><a href="what-leaves-your-computer/">What leaves your computer</a><br><span class="muted small">Frames, audio and accessibility text, per provider.</span></li>
+    </ul>
+
+    <div class="cta">
+      <p>If Nifri is useful to you, star it on GitHub. It helps other people find it.</p>
+      <a class="btn" href="https://github.com/iconedorsarl/nifri">Star on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav class="wrap guides" aria-label="Guides"><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a> · <a href="nifri-vs-openai-skydive/">Nifri vs OpenAI Skydive</a> · <a href="nifri-vs-opensky/">Nifri vs Opensky</a> · <a href="openai-skydive-alternative-windows/">For Windows</a> · <a href="openai-skydive-alternative-linux/">For Linux</a> · <a href="openai-skydive-alternative-france-eu/">France and the EU</a> · <a href="what-leaves-your-computer/">What leaves your computer</a></nav>
+  <div class="wrap">
+    <span>Nifri is open source under the MIT license. Not affiliated with OpenAI.</span>
+    <span><a href="https://github.com/iconedorsarl/nifri">GitHub</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">Sitemap</a></span>
+  </div>
+</footer>
+</body>
+</html>
