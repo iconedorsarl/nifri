@@ -32,7 +32,7 @@ nifri-client-core.workspace = true
 # MIT OR Apache-2.0; uses the Windows SDK rc.exe already needed for the MSVC
 # build. Pinned exactly; Cargo.lock fixes every transitive crate by checksum.
 [target.'cfg(windows)'.build-dependencies]
-embed-resource = "=3.0.5"
+embed-resource = "=3.0.12"
 
 [dev-dependencies]
 # Scripted brain messages in the app's session tests (already in the lock).
@@ -45,10 +45,10 @@ serde_json.workspace = true
 # Direct2D's point type (`D2D_POINT_2F` is `windows_numerics::Vector2` in
 # windows 0.62). Already in the lock through `windows`; adds no crate.
 [target.'cfg(windows)'.dependencies.windows-numerics]
-version = "=0.3.1"
+version = "=0.101.0"
 
 [target.'cfg(windows)'.dependencies.windows]
-version = "=0.62.2"
+version = "=0.101.0"
 features = [
     "Foundation",
     "Graphics",
