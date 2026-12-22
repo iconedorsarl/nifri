@@ -1,0 +1,5 @@
+// Nifri app icon, shown by Explorer, the taskbar, shortcuts and Add/Remove
+// Programs. Generated from assets/brand/nifri-app-icon.svg; regenerate
+// nifri.ico (16-256 px) if the mark changes. The window/taskbar icon is also
+// drawn at run time in src/gui/icon.rs.
+1 ICON "nifri.ico"

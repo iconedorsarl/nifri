@@ -172,7 +172,7 @@ def test_nifri_wxs_defines_nothing_wixui_minimal_defines():
     # SetProperty is a custom action named Set<Id>; the property it sets is not defined.
     clashes = {kind: ours[kind] & WIXUI_MINIMAL_502[kind] for kind in ours}
     assert not any(clashes.values()), clashes
-    assert ours["Property"] == {"ARPURLINFOABOUT", "ARPHELPLINK"}, "the check sees our properties"
+    assert ours["Property"] == {"ARPURLINFOABOUT", "ARPHELPLINK", "ARPPRODUCTICON"}, "the check sees our properties"
 
 
 def test_the_build_pins_the_ui_extension_and_passes_the_license():
@@ -436,3 +436,34 @@ def test_the_lock_tool_reads_and_writes_utf8():
     assert len(calls) >= 8
     for call in calls:
         assert 'encoding="utf-8"' in call, call
+
+
+def test_the_app_exe_gets_the_brand_icon():
+    # nifri-app.exe carries the Nifri mark as its own file icon (Explorer, the
+    # taskbar, a Desktop or Start-menu shortcut), embedded at build time by
+    # clients/windows/build.rs, and Apps and features shows the same icon.
+    win = ROOT / "clients/windows"
+    ico = (win / "resources/nifri.ico").read_bytes()
+    assert ico[:4] == b"\x00\x00\x01\x00", "not an ICO file"
+    count = int.from_bytes(ico[4:6], "little")
+    assert count >= 5, f"too few icon sizes ({count}); want 16-256 px"
+
+    rc = (win / "resources/app.rc").read_text(encoding="utf-8")
+    assert re.search(r'^\s*1\s+ICON\s+"nifri\.ico"', rc, re.M), rc
+
+    build = (win / "build.rs").read_text(encoding="utf-8")
+    # Only the GUI app, and only when the build host is Windows.
+    assert 'compile_for("resources/app.rc", ["nifri-app"]' in build
+    assert "#[cfg(windows)]" in build
+
+    cargo = (win / "Cargo.toml").read_text(encoding="utf-8")
+    assert "[target.'cfg(windows)'.build-dependencies]" in cargo
+    assert 'embed-resource = "=' in cargo
+
+    icon = wxs().find(f"{W}Package/{W}Icon")
+    assert icon is not None and icon.get("SourceFile") == "$(var.IconFile)"
+    arp = [p for p in wxs().iter(f"{W}Property") if p.get("Id") == "ARPPRODUCTICON"]
+    assert arp and arp[0].get("Value") == icon.get("Id")
+    # build-msi.ps1 passes the icon as an absolute path (wix build runs in out\).
+    assert 'Join-Path $Here "..\\resources\\nifri.ico"' in SCRIPT
+    assert '-d "IconFile=$IconFile"' in SCRIPT

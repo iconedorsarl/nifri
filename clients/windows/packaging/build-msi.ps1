@@ -268,6 +268,11 @@ $LicenseRtf = Join-Path $Out "license.rtf"
 $Body = $LicenseText.Replace('\', '\\').Replace('{', '\{').Replace('}', '\}') -replace "`r?`n", "\par`r`n"
 [IO.File]::WriteAllText($LicenseRtf, "{\rtf1\ansi\deff0{\fonttbl{\f0 Tahoma;}}\f0\fs16 " + $Body + "}", [Text.Encoding]::ASCII)
 
+# The Apps-and-features icon (ARPPRODUCTICON in Nifri.wxs), passed absolute
+# because wix build runs from $Out. The same .ico is embedded in nifri-app.exe
+# by clients/windows/build.rs.
+$IconFile = (Resolve-Path -LiteralPath (Join-Path $Here "..\resources\nifri.ico")).Path
+
 # Nothing in the package may name the checkout or the stage folder: fail the
 # build if any file does. The cargo home (the build user's profile) is checked
 # in the files we build ourselves: the client and the app, the brain's own
@@ -320,7 +325,7 @@ try {
   & $Wix extension add $UiExt
   if ($LASTEXITCODE -ne 0) { throw "cannot add $UiExt" }
   & $Wix build (Join-Path $Here "Nifri.wxs") -arch x64 -culture fr-FR -ext $UiExt `
-    -d "Version=$Version" -d "StageDir=$Stage" -d "LicenseRtf=$LicenseRtf" -o $Msi
+    -d "Version=$Version" -d "StageDir=$Stage" -d "LicenseRtf=$LicenseRtf" -d "IconFile=$IconFile" -o $Msi
   if ($LASTEXITCODE -ne 0) { throw "wix build failed" }
 } finally {
   Pop-Location

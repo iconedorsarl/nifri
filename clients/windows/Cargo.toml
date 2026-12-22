@@ -26,6 +26,14 @@ path = "src/bin/fixture.rs"
 [dependencies]
 nifri-client-core.workspace = true
 
+# Embeds the app icon into nifri-app.exe at build time (build.rs). Only a
+# build-dependency, and only on a Windows host: cross-checks from other OSes
+# (make check-windows) compile build.rs's body out and never pull this in.
+# MIT OR Apache-2.0; uses the Windows SDK rc.exe already needed for the MSVC
+# build. Pinned exactly; Cargo.lock fixes every transitive crate by checksum.
+[target.'cfg(windows)'.build-dependencies]
+embed-resource = "=3.0.5"
+
 [dev-dependencies]
 # Scripted brain messages in the app's session tests (already in the lock).
 serde_json.workspace = true

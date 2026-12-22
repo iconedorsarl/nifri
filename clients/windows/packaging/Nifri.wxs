@@ -40,6 +40,13 @@
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/iconedorsarl/nifri" />
     <Property Id="ARPHELPLINK" Value="https://github.com/iconedorsarl/nifri/issues" />
 
+    <!-- The Nifri mark in Apps and features. The same icon is embedded in
+         nifri-app.exe (clients/windows/build.rs), so the Start-menu and any
+         Desktop shortcut show it too. build-msi.ps1 passes IconFile as an
+         absolute path (it runs wix build from out\). -->
+    <Icon Id="NifriIcon" SourceFile="$(var.IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="NifriIcon" />
+
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="Nifri" />
     </StandardDirectory>
